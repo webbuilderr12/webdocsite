@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="City Care Clinic — family healthcare, doctor availability, and easy appointment booking." />
+  <title>City Care Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      var lang = localStorage.getItem("clinic-lang");
+      document.documentElement.lang = lang === "hi" ? "hi" : "en";
+    })();
+  </script>
+</head>
+<body>
+  <!-- Language selection (first visit) -->
+  <div id="lang-overlay" class="lang-overlay" role="dialog" aria-modal="true" aria-labelledby="lang-title" hidden>
+    <div class="lang-card">
+      <div class="lang-card__icon" aria-hidden="true">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </div>
+      <h2 id="lang-title" class="lang-card__title">Choose your language / अपनी भाषा चुनें</h2>
+      <p class="lang-card__subtitle">Select a language to continue</p>
+      <div class="lang-card__buttons">
+        <button type="button" class="btn btn--lang" data-lang="en">English</button>
+        <button type="button" class="btn btn--lang" data-lang="hi">हिंदी</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#home" class="logo">
+        <span class="logo__mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 8h-2v3h-3v2h3v3h2v-3h3v-2h-3V8zM11 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6h-2v6H5V5h6V3z"/>
+          </svg>
+        </span>
+        <span class="logo__text" data-i18n="clinicName">City Care Clinic</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <button type="button" class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+          <span class="sr-only" data-i18n="menuToggle">Toggle menu</span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+        </button>
+        <ul class="nav__menu" id="nav-menu">
+          <li><a href="#about" data-i18n="navAbout">About</a></li>
+          <li><a href="#services" data-i18n="navServices">Services</a></li>
+          <li><a href="#schedule" data-i18n="navSchedule">Schedule</a></li>
+          <li><a href="#appointment" data-i18n="navAppointment">Book Visit</a></li>
+          <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button type="button" class="btn btn--ghost btn--sm" id="lang-switch" aria-label="Switch language">
+          <span id="lang-switch-label">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="hero__badge" data-i18n="heroBadge">Trusted family healthcare</p>
+          <h1 class="hero__title" data-i18n="heroTitle">Compassionate care for you and your family</h1>
+          <p class="hero__text" data-i18n="heroText">
+            City Care Clinic offers general check-ups, preventive care, and ongoing treatment in a calm, welcoming environment.
+          </p>
+          <div class="hero__cta">
+            <a href="#appointment" class="btn btn--primary" data-i18n="heroCtaBook">Book a check-up</a>
+            <a href="#schedule" class="btn btn--outline" data-i18n="heroCtaSchedule">View doctor hours</a>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__card">
+            <div class="hero__stat">
+              <span class="hero__stat-num">15+</span>
+              <span class="hero__stat-label" data-i18n="heroStatYears">Years of service</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-num">4.9</span>
+              <span class="hero__stat-label" data-i18n="heroStatRating">Patient rating</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" data-i18n="aboutTitle">About our clinic</h2>
+          <p class="section__lead" data-i18n="aboutLead">
+            We are a neighborhood clinic focused on accessible, respectful healthcare for all ages.
+          </p>
+        </header>
+        <div class="about-grid">
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">🩺</div>
+            <h3 class="card__title" data-i18n="aboutCard1Title">Experienced doctors</h3>
+            <p class="card__text" data-i18n="aboutCard1Text">
+              Our physicians bring years of practice in general medicine and preventive health.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">🏥</div>
+            <h3 class="card__title" data-i18n="aboutCard2Title">Modern facility</h3>
+            <p class="card__text" data-i18n="aboutCard2Text">
+              Clean consultation rooms, basic diagnostics, and a comfortable waiting area.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">❤️</div>
+            <h3 class="card__title" data-i18n="aboutCard3Title">Patient-first approach</h3>
+            <p class="card__text" data-i18n="aboutCard3Text">
+              We listen, explain clearly, and tailor care plans to your needs and schedule.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section section--alt">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" data-i18n="servicesTitle">Our services</h2>
+          <p class="section__lead" data-i18n="servicesLead">Common treatments and check-ups we provide.</p>
+        </header>
+        <ul class="services-list">
+          <li data-i18n="service1">General health check-up</li>
+          <li data-i18n="service2">Fever, cold &amp; flu treatment</li>
+          <li data-i18n="service3">Blood pressure &amp; diabetes monitoring</li>
+          <li data-i18n="service4">Vaccination &amp; immunization</li>
+          <li data-i18n="service5">Minor wound care</li>
+          <li data-i18n="service6">Health certificates &amp; reports</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="schedule" class="section">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" data-i18n="scheduleTitle">Doctor availability</h2>
+          <p class="section__lead" data-i18n="scheduleLead">
+            Dr. Priya Sharma — General Physician. Timings may change on public holidays; please confirm before visiting.
+          </p>
+        </header>
+        <div class="schedule-wrap">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="scheduleDay">Day</th>
+                <th scope="col" data-i18n="scheduleMorning">Morning</th>
+                <th scope="col" data-i18n="scheduleEvening">Evening</th>
+                <th scope="col" data-i18n="scheduleStatus">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="dayMon">Monday</td>
+                <td>9:00 AM – 1:00 PM</td>
+                <td>5:00 PM – 8:00 PM</td>
+                <td><span class="badge badge--open" data-i18n="statusOpen">Open</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="dayTue">Tuesday</td>
+                <td>9:00 AM – 1:00 PM</td>
+                <td>5:00 PM – 8:00 PM</td>
+                <td><span class="badge badge--open" data-i18n="statusOpen">Open</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="dayWed">Wednesday</td>
+                <td>9:00 AM – 1:00 PM</td>
+                <td>—</td>
+                <td><span class="badge badge--partial" data-i18n="statusHalf">Half day</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="dayThu">Thursday</td>
+                <td>9:00 AM – 1:00 PM</td>
+                <td>5:00 PM – 8:00 PM</td>
+                <td><span class="badge badge--open" data-i18n="statusOpen">Open</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="dayFri">Friday</td>
+                <td>9:00 AM – 1:00 PM</td>
+                <td>5:00 PM – 8:00 PM</td>
+                <td><span class="badge badge--open" data-i18n="statusOpen">Open</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="daySat">Saturday</td>
+                <td>9:00 AM – 12:00 PM</td>
+                <td>—</td>
+                <td><span class="badge badge--partial" data-i18n="statusHalf">Half day</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="daySun">Sunday</td>
+                <td>—</td>
+                <td>—</td>
+                <td><span class="badge badge--closed" data-i18n="statusClosed">Closed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="schedule-note" data-i18n="scheduleNote">
+          Emergency cases: please call the clinic directly. For routine check-ups, book via WhatsApp below.
+        </p>
+      </div>
+    </section>
+
+    <section id="appointment" class="section section--alt">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" data-i18n="appointmentTitle">Book a check-up</h2>
+          <p class="section__lead" data-i18n="appointmentLead">
+            Fill in your details and we will open WhatsApp with your appointment request ready to send.
+          </p>
+        </header>
+        <form id="appointment-form" class="appointment-form" novalidate>
+          <div class="form-row">
+            <label for="patient-name" data-i18n="formName">Full name</label>
+            <input type="text" id="patient-name" name="name" required autocomplete="name" data-i18n-placeholder="formNamePlaceholder" placeholder="Your name" />
+          </div>
+          <div class="form-row">
+            <label for="patient-phone" data-i18n="formPhone">Phone number</label>
+            <input type="tel" id="patient-phone" name="phone" required autocomplete="tel" data-i18n-placeholder="formPhonePlaceholder" placeholder="10-digit mobile" />
+          </div>
+          <div class="form-row">
+            <label for="visit-date" data-i18n="formDate">Preferred date</label>
+            <input type="date" id="visit-date" name="date" required />
+          </div>
+          <div class="form-row">
+            <label for="visit-time" data-i18n="formTime">Preferred time</label>
+            <select id="visit-time" name="time" required>
+              <option value="" data-i18n="formTimeSelect">Select a time slot</option>
+              <option value="09:00">9:00 AM</option>
+              <option value="10:00">10:00 AM</option>
+              <option value="11:00">11:00 AM</option>
+              <option value="12:00">12:00 PM</option>
+              <option value="17:00">5:00 PM</option>
+              <option value="18:00">6:00 PM</option>
+              <option value="19:00">7:00 PM</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="visit-reason" data-i18n="formReason">Reason for visit</label>
+            <textarea id="visit-reason" name="reason" rows="3" data-i18n-placeholder="formReasonPlaceholder" placeholder="e.g. General check-up, fever"></textarea>
+          </div>
+          <button type="submit" class="btn btn--whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            <span data-i18n="formSubmit">Send appointment on WhatsApp</span>
+          </button>
+          <p class="form-hint" data-i18n="formHint">You will be redirected to WhatsApp to confirm your booking with our clinic.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title" data-i18n="contactTitle">Visit us</h2>
+        </header>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <h3 data-i18n="contactAddressLabel">Address</h3>
+            <p data-i18n="contactAddress">123 Health Street, Sector 12, New Delhi – 110001</p>
+          </div>
+          <div class="contact-item">
+            <h3 data-i18n="contactPhoneLabel">Phone</h3>
+            <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+          </div>
+          <div class="contact-item">
+            <h3 data-i18n="contactHoursLabel">Clinic hours</h3>
+            <p data-i18n="contactHours">Mon–Sat: 9:00 AM – 8:00 PM (see schedule for details)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; <span id="year"></span> <span data-i18n="clinicName">City Care Clinic</span>. <span data-i18n="footerRights">All rights reserved.</span></p>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
